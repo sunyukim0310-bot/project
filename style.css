@@ -1,0 +1,675 @@
+
+/* ========================================
+   1. 전체 웹페이지 색상 설정
+   색상을 변경하고 싶으면 아래 색상 코드를 수정하세요.
+======================================== */
+
+:root {
+    --background-top: #080e1c;       /* 배경 상단 색상 */
+    --background-bottom: #1c2438;    /* 배경 하단 색상 */
+    --card-color: #131d30;           /* 카드 배경 색상 */
+    --accent-color: #91b8f5;         /* 강조 색상 */
+    --text-color: #e2e8f4;           /* 주요 글자 색상 */
+    --sub-text-color: #9ba8bf;       /* 본문 및 보조 글자 색상 */
+    --border-color: #2c4162;         /* 카드 테두리 색상 */
+}
+
+
+/* ========================================
+   2. 기본 스타일 초기화
+======================================== */
+
+* {
+    margin: 0;                       /* 기본 바깥 여백 제거 */
+    padding: 0;                      /* 기본 안쪽 여백 제거 */
+    box-sizing: border-box;          /* 테두리와 여백을 크기에 포함 */
+}
+
+
+/* ========================================
+   3. 웹페이지 전체 배경 및 기본 글꼴
+======================================== */
+
+body {
+    /* 새벽 도시의 분위기를 표현하는 그라데이션 배경 */
+    background: linear-gradient(
+        160deg,
+        var(--background-top),
+        var(--background-bottom)
+    );
+
+    background-attachment: fixed;    /* 스크롤해도 배경 고정 */
+    color: var(--text-color);        /* 기본 글자 색상 */
+
+    /* 원하는 글꼴로 변경할 수 있습니다. */
+    font-family: "Malgun Gothic", "Segoe UI", sans-serif;
+
+    font-weight: 400;                /* 기본 글자 굵기 */
+    line-height: 1.8;                /* 줄 간격 */
+    letter-spacing: 0.5px;          /* 글자 사이 간격 */
+    min-height: 100vh;               /* 최소 높이를 화면 전체로 설정 */
+}
+
+
+/* ========================================
+   4. 새벽 도시의 은은한 조명 효과
+======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* 푸른빛과 보랏빛이 은은하게 퍼지는 효과 */
+    background:
+        radial-gradient(
+            circle at 15% 20%,
+            rgba(67, 120, 220, 0.15),
+            transparent 40%
+        ),
+        radial-gradient(
+            circle at 85% 70%,
+            rgba(116, 93, 180, 0.12),
+            transparent 40%
+        );
+
+    pointer-events: none;            /* 배경이 클릭을 방해하지 않도록 설정 */
+    z-index: 0;
+}
+
+
+/* ========================================
+   5. 전체 컨테이너 레이아웃
+======================================== */
+
+.container {
+    display: flex;                   /* Flex 레이아웃 사용 */
+    flex-direction: column;          /* 요소들을 세로 방향으로 배치 */
+    align-items: center;             /* 가로 방향 가운데 정렬 */
+
+    min-height: 100vh;
+    width: 100%;
+    padding: 60px 24px;              /* 페이지 전체 여백 */
+
+    position: relative;
+    z-index: 1;
+
+    /* 웹페이지가 서서히 나타나는 효과 */
+    animation: fade-in 1.5s ease-out;
+}
+
+
+/* ========================================
+   6. 페이지 상단 제목 영역
+======================================== */
+
+.page-header {
+    text-align: center;              /* 제목 가운데 정렬 */
+    margin-bottom: 60px;             /* 제목과 카드 사이 간격 */
+}
+
+
+/* 영문 부제목: MIDNIGHT PLAYLIST */
+
+.subtitle {
+    color: var(--accent-color);
+    font-size: 13px;                 /* 영문 부제목 크기 */
+    letter-spacing: 6px;             /* 영문 글자 사이 간격 */
+    font-weight: 400;
+    margin-bottom: 14px;
+}
+
+
+/* 메인 제목: 내 인생의 명곡 */
+
+.page-header h1 {
+    font-size: 48px;                 /* 메인 제목 크기 */
+    font-weight: 300;                /* 얇은 글자 스타일 */
+    letter-spacing: 5px;
+    color: var(--text-color);
+    opacity: 0.95;
+
+    /* 제목 주변의 은은한 푸른빛 */
+    text-shadow: 0 0 25px rgba(145, 184, 245, 0.3);
+}
+
+
+/* 메인 제목 아래의 설명 문구 */
+
+.header-description {
+    font-size: 15px;
+    color: var(--sub-text-color);
+    margin-top: 12px;
+    letter-spacing: 2px;
+}
+
+
+/* 제목 아래의 빛나는 구분선 */
+
+.header-line {
+    width: 80px;                     /* 구분선 길이 */
+    height: 2px;                     /* 구분선 두께 */
+    margin: 25px auto 0;
+
+    background: var(--accent-color);
+    box-shadow: 0 0 12px var(--accent-color);
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   7. 플레이리스트 전체 영역
+======================================== */
+
+.playlist {
+    display: flex;
+    flex-direction: column;          /* 세 개의 카드를 세로로 배치 */
+
+    width: 100%;
+    max-width: 850px;                /* 카드의 최대 가로 크기 */
+
+    gap: 35px;                       /* 카드와 카드 사이의 간격 */
+}
+
+
+/* ========================================
+   8. 노래 소개 카드 디자인
+======================================== */
+
+.card {
+    background-color: var(--card-color);
+
+    /* 반투명한 느낌의 배경 효과 */
+    background-image: linear-gradient(
+        135deg,
+        rgba(255, 255, 255, 0.04),
+        rgba(255, 255, 255, 0.01)
+    );
+
+    border: 1px solid var(--border-color);
+    border-radius: 22px;             /* 카드 모서리의 둥근 정도 */
+    padding: 35px;                   /* 카드 내부 여백 */
+
+    /* 은은한 푸른빛 그림자와 내부 조명 효과 */
+    box-shadow:
+        0 8px 30px rgba(0, 0, 0, 0.3),
+        0 0 15px rgba(145, 184, 245, 0.07),
+        inset 0 0 25px rgba(145, 184, 245, 0.03);
+
+    /* 마우스를 올렸을 때 부드럽게 변화하도록 설정 */
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease,
+        border-color 0.4s ease;
+}
+
+
+/* 카드에 마우스를 올렸을 때의 효과 */
+
+.card:hover {
+    transform: scale(1.02);          /* 카드가 1.02배 확대됨 */
+    border-color: var(--accent-color);
+
+    /* 푸른빛 네온 조명이 더 밝아지는 효과 */
+    box-shadow:
+        0 10px 35px rgba(0, 0, 0, 0.4),
+        0 0 25px rgba(145, 184, 245, 0.2);
+}
+
+
+/* ========================================
+   9. 트랙 번호 디자인
+   TRACK 01, TRACK 02, TRACK 03
+======================================== */
+
+.track-number {
+    color: var(--accent-color);
+    font-size: 12px;
+    font-weight: 400;
+    letter-spacing: 4px;
+    margin-bottom: 18px;
+}
+
+
+/* ========================================
+   10. 썸네일 및 노래 제목 배치
+======================================== */
+
+.song-info {
+    display: flex;                   /* 사진과 노래 제목을 가로 배치 */
+    align-items: center;             /* 세로 방향 가운데 정렬 */
+    gap: 28px;                       /* 사진과 제목 사이의 간격 */
+    margin-bottom: 28px;
+}
+
+.song-info > a {
+    flex-shrink: 0;                  /* 썸네일 크기가 줄어들지 않도록 설정 */
+    display: block;
+}
+
+
+/* ========================================
+   11. 노래 썸네일 이미지 디자인
+======================================== */
+
+.thumbnail {
+    width: 180px;                    /* 이미지 가로 크기 */
+    height: 180px;                   /* 이미지 세로 크기 */
+
+    object-fit: cover;               /* 사진 비율을 유지하면서 영역 채우기 */
+    display: block;
+    border-radius: 14px;             /* 사진 모서리의 둥근 정도 */
+
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.4);
+
+    transition:
+        filter 0.4s ease,
+        transform 0.4s ease;
+}
+
+
+/* 사진에 마우스를 올렸을 때 */
+
+.thumbnail:hover {
+    filter: brightness(1.15);        /* 사진 밝기를 15% 증가 */
+    transform: scale(1.03);          /* 사진을 살짝 확대 */
+}
+
+
+/* ========================================
+   12. 곡명 및 아티스트 이름 디자인
+======================================== */
+
+.song-title {
+    flex: 1;
+}
+
+
+/* 곡명 */
+
+.song-title h2 {
+    color: var(--text-color);
+    font-size: 30px;                 /* 곡명 글자 크기 */
+    font-weight: 400;
+    letter-spacing: 1px;
+    margin-bottom: 5px;
+}
+
+
+/* 아티스트 이름 */
+
+.artist {
+    color: var(--sub-text-color);
+    font-size: 16px;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+}
+
+
+/* ========================================
+   13. 음악 감상하기 버튼 디자인
+======================================== */
+
+.play-button {
+    display: inline-block;
+
+    color: var(--accent-color);
+    background-color: rgba(145, 184, 245, 0.05);
+
+    text-decoration: none;           /* 링크의 기본 밑줄 제거 */
+
+    font-size: 13px;
+    letter-spacing: 1px;
+
+    border: 1px solid var(--accent-color);
+    border-radius: 30px;             /* 버튼을 둥글게 설정 */
+
+    padding: 9px 22px;               /* 버튼 내부 여백 */
+
+    transition: all 0.4s ease;
+}
+
+
+/* 버튼에 마우스를 올렸을 때 */
+
+.play-button:hover {
+    background-color: var(--accent-color);
+    color: var(--background-top);
+
+    /* 버튼 주변에 푸른빛이 퍼지는 효과 */
+    box-shadow: 0 0 20px rgba(145, 184, 245, 0.4);
+
+    transform: translateY(-2px);     /* 버튼이 위로 살짝 이동 */
+}
+
+
+/* ========================================
+   14. 곡 소개 및 나의 이야기 영역
+======================================== */
+
+.description,
+.my-story {
+    border-top: 1px solid var(--border-color); /* 영역 구분선 */
+
+    padding-top: 20px;
+    margin-top: 20px;
+}
+
+
+/* 곡 소개와 나의 이야기의 소제목 */
+
+.description h3,
+.my-story h3 {
+    color: var(--accent-color);
+    font-size: 15px;                 /* 소제목 글자 크기 */
+    font-weight: 500;
+    letter-spacing: 2px;
+
+    margin-bottom: 10px;
+}
+
+
+/* 곡 소개와 나의 이야기의 본문 */
+
+.description p,
+.my-story p {
+    color: var(--sub-text-color);
+    font-size: 14px;                 /* 본문 글자 크기 */
+    font-weight: 400;
+
+    line-height: 1.9;                /* 본문 줄 간격 */
+    letter-spacing: 0.5px;
+    word-break: keep-all;            /* 한글 단어가 중간에서 잘리지 않도록 설정 */
+}
+
+
+/* ========================================
+   15. 웹페이지 하단 영역
+======================================== */
+
+.page-footer {
+    text-align: center;
+    margin-top: 60px;
+    padding: 20px;
+
+    color: var(--sub-text-color);
+    opacity: 0.6;
+}
+
+
+/* 하단 첫 번째 문구 */
+
+.page-footer p:first-child {
+    font-size: 12px;
+    letter-spacing: 4px;
+}
+
+
+/* 하단 두 번째 문구 */
+
+.page-footer p:last-child {
+    font-size: 11px;
+    letter-spacing: 2px;
+    margin-top: 8px;
+}
+
+
+/* ========================================
+   16. 페이지 등장 애니메이션
+   처음 페이지를 열면 서서히 나타나는 효과
+======================================== */
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+        transform: translateY(15px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* ========================================
+   17. 모바일 반응형 디자인
+   화면 너비가 600px 이하일 때 적용
+======================================== */
+
+@media screen and (max-width: 600px) {
+
+    .container {
+        padding: 40px 18px;
+    }
+
+    .page-header {
+        margin-bottom: 40px;
+    }
+
+    .page-header h1 {
+        font-size: 32px;
+        letter-spacing: 2px;
+    }
+
+    .subtitle {
+        font-size: 11px;
+        letter-spacing: 3px;
+    }
+
+    .header-description {
+        font-size: 13px;
+    }
+
+    .card {
+        padding: 24px;
+        border-radius: 18px;
+    }
+
+    /* 작은 화면에서는 사진과 제목을 세로로 배치 */
+    .song-info {
+        flex-direction: column;
+        text-align: center;
+        gap: 20px;
+    }
+
+    .thumbnail {
+        width: 200px;
+        height: 200px;
+        max-width: 100%;
+    }
+
+    .song-title h2 {
+        font-size: 25px;
+    }
+
+    .track-number {
+        text-align: center;
+    }
+
+    .description p,
+    .my-story p {
+        font-size: 13px;
+    }
+
+    .card:hover {
+        transform: none;
+    }
+}
+
+
+/* ========================================
+   18. 애니메이션 감소 설정
+   사용자가 기기에서 동작 감소를 설정한 경우 적용
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+    }
+
+    .card:hover,
+    .thumbnail:hover,
+    .play-button:hover {
+        transform: none;
+    }
+}
+
+/* ========================================
+   19. 새벽 도시 분위기 추가
+======================================== */
+
+body {
+    /* 새벽 하늘의 네이비, 푸른색, 보라색 그라데이션 */
+    background: linear-gradient(
+        180deg,
+        #050914 0%,
+        #0d172b 35%,
+        #1c304e 70%,
+        #353451 100%
+    );
+
+    background-attachment: fixed;
+}
+
+
+/* ========================================
+   20. 도시의 은은한 네온 조명
+======================================== */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+
+    /* 푸른빛과 보랏빛 도시 조명 */
+    background:
+        radial-gradient(
+            ellipse at 10% 70%,
+            rgba(66, 133, 244, 0.22),
+            transparent 45%
+        ),
+        radial-gradient(
+            ellipse at 90% 40%,
+            rgba(130, 100, 220, 0.18),
+            transparent 40%
+        ),
+        radial-gradient(
+            ellipse at 50% 100%,
+            rgba(100, 150, 220, 0.20),
+            transparent 60%
+        );
+
+    filter: blur(25px);       /* 조명이 퍼지는 정도 */
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ========================================
+   21. 새벽 도시 건물 실루엣
+   SVG를 이용해 별도 이미지 없이 건물을 표현
+======================================== */
+
+body::after {
+    content: "";
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 55vh;             /* 도시 건물 배경의 높이 */
+
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='800' height='350' viewBox='0 0 800 350'%3E%3Cdefs%3E%3Cpattern id='windows' width='22' height='28' patternUnits='userSpaceOnUse'%3E%3Crect x='5' y='6' width='5' height='8' fill='%237aabdf' opacity='.45'/%3E%3Crect x='15' y='6' width='4' height='8' fill='%23c4b09c' opacity='.2'/%3E%3C/pattern%3E%3C/defs%3E%3Cpath d='M0 350V180H55V110H110V210H155V65H215V150H270V95H315V220H370V125H420V45H485V165H540V100H600V200H645V75H700V145H755V185H800V350Z' fill='%23091020'/%3E%3Cpath d='M0 350V180H55V110H110V210H155V65H215V150H270V95H315V220H370V125H420V45H485V165H540V100H600V200H645V75H700V145H755V185H800V350Z' fill='url(%23windows)'/%3E%3C/svg%3E");
+
+    background-repeat: repeat-x;    /* 건물 배경을 가로로 반복 */
+    background-position: bottom center;
+    background-size: auto 100%;
+
+    opacity: 0.65;                 /* 건물의 선명도 */
+    pointer-events: none;
+    z-index: 0;
+}
+
+
+/* ========================================
+   22. 카드에 반투명 유리 효과 추가
+======================================== */
+
+.card {
+    /* 마지막 숫자가 작을수록 투명해짐 */
+    background-color: rgba(13, 23, 43, 0.78);
+
+    /* 카드 뒤의 도시 배경을 흐릿하게 표현 */
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    border: 1px solid rgba(145, 184, 245, 0.2);
+
+    /* 푸른빛 조명과 깊이감 있는 그림자 */
+    box-shadow:
+        0 10px 40px rgba(0, 0, 0, 0.4),
+        0 0 20px rgba(90, 140, 230, 0.08),
+        inset 0 0 20px rgba(145, 184, 245, 0.03);
+}
+
+
+/* 카드에 마우스를 올리면 네온 조명 강화 */
+
+.card:hover {
+    border-color: #91b8f5;
+
+    box-shadow:
+        0 15px 40px rgba(0, 0, 0, 0.5),
+        0 0 30px rgba(90, 140, 230, 0.25);
+}
+
+
+/* ========================================
+   23. 메인 제목의 네온 조명 효과
+======================================== */
+
+.page-header h1 {
+    color: #e2e8f4;
+
+    text-shadow:
+        0 0 10px rgba(145, 184, 245, 0.4),
+        0 0 30px rgba(100, 150, 255, 0.3),
+        0 0 60px rgba(100, 150, 255, 0.15);
+}
+
+
+/* ========================================
+   24. 제목 아래 구분선 네온 효과
+======================================== */
+
+.header-line {
+    background: #91b8f5;
+
+    box-shadow:
+        0 0 10px #91b8f5,
+        0 0 25px rgba(145, 184, 245, 0.5);
+}
+
+
+/* ========================================
+   25. 음악 감상 버튼 네온 효과
+======================================== */
+
+.play-button {
+    background-color: rgba(145, 184, 245, 0.08);
+
+    box-shadow: 0 0 10px rgba(145, 184, 245, 0.1);
+}
+
+.play-button:hover {
+    background-color: #91b8f5;
+    color: #080e1c;
+
+    box-shadow:
+        0 0 15px rgba(145, 184, 245, 0.5),
+        0 0 30px rgba(145, 184, 245, 0.2);
+}
